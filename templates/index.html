@@ -3762,6 +3762,909 @@ body {
 }
 </style>
 
+
+  <style>
+
+
+
+    /* ============================================================
+       UNIFIED FLOATING GOLDEN BOTTOM NAVIGATION BAR (6 PILLS)
+       ============================================================ */
+    .fixed-bottom-bar-nav {
+      position: fixed !important;
+      bottom: max(env(safe-area-inset-bottom, 0px), 12px) !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      margin: 0 !important;
+      background: rgba(15, 23, 42, 0.95) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1.5px solid rgba(251, 191, 36, 0.7) !important;
+      border-radius: 18px !important;
+      padding: 6px 10px !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(251, 191, 36, 0.3) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      z-index: 99999 !important;
+      width: calc(100vw - 40px) !important;
+      max-width: 860px !important;
+      box-sizing: border-box !important;
+      overflow: visible !important;
+    }
+
+    .fixed-bottom-bar-nav > *,
+    .fixed-bottom-bar-nav .nav-dropdown-wrapper {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-item,
+    .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
+      flex: 1 1 0% !important;
+      width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      min-width: 0 !important;
+      padding: 0 12px !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      cursor: pointer !important;
+      font-family: inherit !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      color: #ffffff !important;
+      white-space: nowrap !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease !important;
+      box-sizing: border-box !important;
+      text-decoration: none !important;
+      line-height: 1 !important;
+      outline: none !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-item i {
+      font-size: 14px !important;
+      line-height: 1 !important;
+      margin: 0 !important;
+      display: inline-block !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-item:hover {
+      transform: translateY(-2px) scale(1.03) !important;
+      filter: brightness(1.15) !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-item:active {
+      transform: translateY(0) scale(0.98) !important;
+    }
+
+    /* Distinct Royal Gradients for 6 Buttons (All Themes including Light) */
+    .fixed-bottom-bar-nav .nav-home,
+    [data-theme="solar"] .fixed-bottom-bar-nav .nav-home {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-compare,
+    [data-theme="solar"] .fixed-bottom-bar-nav .nav-compare {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-panch,
+    [data-theme="solar"] .fixed-bottom-bar-nav .nav-panch {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%) !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-cal,
+    [data-theme="solar"] .fixed-bottom-bar-nav .nav-cal {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-theme,
+    [data-theme="solar"] .fixed-bottom-bar-nav .nav-theme {
+      background: linear-gradient(135deg, #db2777 0%, #9d174d 100%) !important;
+    }
+
+    .fixed-bottom-bar-nav .nav-lang,
+    [data-theme="solar"] .fixed-bottom-bar-nav .nav-lang {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+    }
+
+    /* Active State with Golden Glow Border */
+    .fixed-bottom-bar-nav .nav-item.active {
+      border: 2px solid #ffd700 !important;
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.7), inset 0 0 6px rgba(255, 215, 0, 0.4) !important;
+      filter: brightness(1.12) !important;
+    }
+
+    /* Drop-Up Wrapper and Popups */
+    .fixed-bottom-bar-nav .nav-dropdown-wrapper {
+      position: relative !important;
+      display: inline-flex !important;
+    }
+
+    .fixed-bottom-bar-nav .drop-up-popup,
+    .fixed-bottom-bar-nav .theme-options,
+    .fixed-bottom-bar-nav .lang-options {
+      position: absolute !important;
+      bottom: calc(100% + 14px) !important;
+      top: auto !important;
+      background: rgba(15, 23, 42, 0.97) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border: 2px solid #ffd700 !important;
+      border-radius: 16px !important;
+      padding: 8px !important;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 215, 0, 0.3) !important;
+      z-index: 100000 !important;
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      max-height: 70vh !important;
+      overflow-y: auto !important;
+      transition: opacity 0.2s ease, transform 0.2s ease !important;
+      transform: translateY(6px) !important;
+      box-sizing: border-box !important;
+    }
+
+    .fixed-bottom-bar-nav .theme-switcher .theme-options {
+      right: -25px !important;
+      left: auto !important;
+      min-width: 175px !important;
+      max-width: 250px !important;
+    }
+
+    .fixed-bottom-bar-nav .language-switcher .lang-options {
+      right: 0 !important;
+      left: auto !important;
+      min-width: 155px !important;
+      max-width: 220px !important;
+    }
+
+    .fixed-bottom-bar-nav .theme-switcher.expanded .theme-options,
+    .fixed-bottom-bar-nav .language-switcher.expanded .lang-options {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 5px !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transform: translateY(0) !important;
+    }
+
+    .fixed-bottom-bar-nav .drop-up-popup .theme-btn,
+    .fixed-bottom-bar-nav .drop-up-popup .lang-btn {
+      width: 100% !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      padding: 0 12px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      box-sizing: border-box !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+      outline: none !important;
+    }
+
+    .fixed-bottom-bar-nav .drop-up-popup .theme-btn:hover,
+    .fixed-bottom-bar-nav .drop-up-popup .lang-btn:hover {
+      transform: translateX(3px) !important;
+      filter: brightness(1.2) !important;
+    }
+
+    @media screen and (min-width: 601px) and (max-width: 768px) {
+      .fixed-bottom-bar-nav {
+        bottom: max(env(safe-area-inset-bottom, 0px), 8px) !important;
+        padding: 5px 8px !important;
+        gap: 5px !important;
+        width: calc(100vw - 30px) !important;
+        max-width: 860px !important;
+        border-radius: 18px !important;
+      }
+      .fixed-bottom-bar-nav .nav-item,
+      .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        min-width: 0 !important;
+        padding: 0 6px !important;
+        font-size: 11.5px !important;
+        gap: 4px !important;
+        border-radius: 12px !important;
+      }
+      .fixed-bottom-bar-nav .nav-item i {
+        font-size: 12px !important;
+      }
+      .fixed-bottom-bar-nav .theme-switcher .theme-options {
+        right: -15px !important;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .fixed-bottom-bar-nav {
+        position: fixed !important;
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        max-width: calc(100vw - 16px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        transform: none !important;
+        bottom: max(env(safe-area-inset-bottom, 0px), 8px) !important;
+        padding: 4px 5px !important;
+        gap: 3px !important;
+        border-radius: 18px !important;
+        display: grid !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: 1fr !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        z-index: 99999 !important;
+        overflow: visible !important;
+      }
+
+      .fixed-bottom-bar-nav > * {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex: none !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-dropdown-wrapper {
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        box-sizing: border-box !important;
+        flex: none !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-item,
+      .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        max-height: 52px !important;
+        padding: 4px 1px !important;
+        margin: 0 !important;
+        flex: 1 1 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 2px !important;
+        border-radius: 12px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        text-decoration: none !important;
+      }
+
+      /* All 6 buttons strictly uniform in shape - no asymmetrical end corners */
+      .fixed-bottom-bar-nav > :first-child.nav-item,
+      .fixed-bottom-bar-nav > :first-child .nav-item,
+      .fixed-bottom-bar-nav > :last-child.nav-item,
+      .fixed-bottom-bar-nav > :last-child .nav-item {
+        border-radius: 12px !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-item i {
+        font-size: 15px !important;
+        height: 16px !important;
+        line-height: 16px !important;
+        width: 100% !important;
+        display: block !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+        text-align: center !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-item span {
+        font-size: 9.5px !important;
+        line-height: 1.25 !important;
+        height: 14px !important;
+        max-height: 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: block !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 0 1px !important;
+        flex-shrink: 0 !important;
+        letter-spacing: -0.2px !important;
+      }
+
+      .fixed-bottom-bar-nav .drop-up-popup,
+      .fixed-bottom-bar-nav .theme-options,
+      .fixed-bottom-bar-nav .lang-options {
+        position: absolute !important;
+        bottom: calc(100% + 10px) !important;
+        right: 0 !important;
+        left: auto !important;
+        max-width: calc(100vw - 20px) !important;
+        min-width: 175px !important;
+        box-sizing: border-box !important;
+        z-index: 100000 !important;
+      }
+    }
+
+    @media screen and (max-width: 360px) {
+      .fixed-bottom-bar-nav {
+        left: 4px !important;
+        right: 4px !important;
+        padding: 3px 2px !important;
+        gap: 2px !important;
+        border-radius: 14px !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-item,
+      .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
+        height: 50px !important;
+        min-height: 50px !important;
+        max-height: 52px !important;
+        padding: 3px 1px !important;
+        gap: 2px !important;
+        border-radius: 10px !important;
+      }
+
+      .fixed-bottom-bar-nav > :first-child.nav-item,
+      .fixed-bottom-bar-nav > :first-child .nav-item,
+      .fixed-bottom-bar-nav > :last-child.nav-item,
+      .fixed-bottom-bar-nav > :last-child .nav-item {
+        border-radius: 10px !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-item i {
+        font-size: 14px !important;
+        height: 15px !important;
+        line-height: 15px !important;
+        display: block !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+        text-align: center !important;
+      }
+
+      .fixed-bottom-bar-nav .nav-item span {
+        font-size: 8.5px !important;
+        height: 13px !important;
+        max-height: 13px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: block !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 0 1px !important;
+        flex-shrink: 0 !important;
+        letter-spacing: -0.2px !important;
+      }
+    }
+
+    @media print {
+      .fixed-bottom-bar-nav,
+      .prabodha-quote-ticker,
+      .thraitha-gita-banner {
+        display: none !important;
+      }
+    }
+
+    /* Rainbow Glow Animation for Prabodha Tharangaalu Border */
+    @keyframes prabodha-rainbow-glow {
+      0% {
+        border-color: #ef4444;
+        box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45), 0 0 10px rgba(239, 68, 68, 0.35);
+      }
+      17% {
+        border-color: #f97316;
+        box-shadow: 0 4px 18px rgba(249, 115, 22, 0.45), 0 0 10px rgba(249, 115, 22, 0.35);
+      }
+      33% {
+        border-color: #eab308;
+        box-shadow: 0 4px 18px rgba(234, 179, 8, 0.45), 0 0 10px rgba(234, 179, 8, 0.35);
+      }
+      50% {
+        border-color: #10b981;
+        box-shadow: 0 4px 18px rgba(16, 185, 129, 0.45), 0 0 10px rgba(16, 185, 129, 0.35);
+      }
+      67% {
+        border-color: #06b6d4;
+        box-shadow: 0 4px 18px rgba(6, 182, 212, 0.45), 0 0 10px rgba(6, 182, 212, 0.35);
+      }
+      83% {
+        border-color: #8b5cf6;
+        box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45), 0 0 10px rgba(139, 92, 246, 0.35);
+      }
+      100% {
+        border-color: #ef4444;
+        box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45), 0 0 10px rgba(239, 68, 68, 0.35);
+      }
+    }
+
+    /* Prabodha Tharangaalu Highlighted Full Quote Display Card */
+    .prabodha-quote-ticker {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 12px 10px 12px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+      background: linear-gradient(135deg, rgba(26, 16, 61, 0.98) 0%, rgba(46, 26, 107, 0.95) 45%, rgba(15, 23, 42, 0.98) 100%);
+      border: 2.5px solid #ef4444 !important;
+      animation: prabodha-rainbow-glow 7s linear infinite !important;
+      color: #fef08a;
+      position: relative;
+    }
+
+    [data-theme="solar"] .prabodha-quote-ticker {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fed7aa 100%) !important;
+      border: 2.5px solid #ef4444 !important;
+      animation: prabodha-rainbow-glow 7s linear infinite !important;
+      color: #431407 !important;
+    }
+
+    .prabodha-quote-header-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .prabodha-quote-spacer {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .prabodha-quote-badge-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .prabodha-quote-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      padding: 3px 10px !important;
+      border-radius: 14px !important;
+      font-weight: 800 !important;
+      font-size: 12.5px !important;
+      margin: 0 !important;
+      vertical-align: middle !important;
+      letter-spacing: 0.15px !important;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f172a;
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 2px 8px rgba(251, 191, 36, 0.45);
+      white-space: nowrap !important;
+    }
+
+    [data-theme="solar"] .prabodha-quote-badge {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #fed7aa !important;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35) !important;
+    }
+
+    .prabodha-quote-num-pill {
+      font-weight: 900 !important;
+      font-size: 11.5px !important;
+      padding: 0 4px !important;
+      border-radius: 8px !important;
+      display: inline-block !important;
+      background: rgba(15, 23, 42, 0.25);
+      color: #0f172a;
+    }
+
+    [data-theme="solar"] .prabodha-quote-num-pill {
+      background: rgba(255, 255, 255, 0.28) !important;
+      color: #ffffff !important;
+    }
+
+    .prabodha-quote-next-btn {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #fef08a;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+      z-index: 2;
+    }
+
+    .prabodha-quote-next-btn:hover {
+      transform: scale(1.14);
+      background: linear-gradient(135deg, #ffd700 0%, #fbbf24 100%);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.85);
+    }
+
+    .prabodha-quote-next-btn:active {
+      transform: scale(0.92);
+    }
+
+    [data-theme="solar"] .prabodha-quote-next-btn {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #fed7aa !important;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.4) !important;
+    }
+
+    [data-theme="solar"] .prabodha-quote-next-btn:hover {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+      border-color: #ffd700 !important;
+      transform: scale(1.14) !important;
+      box-shadow: 0 3px 12px rgba(234, 88, 12, 0.6) !important;
+    }
+
+    .prabodha-quote-body {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center !important;
+      padding: 2px 6px 4px 6px;
+      box-sizing: border-box;
+    }
+
+    .prabodha-quote-text {
+      color: #fef08a;
+      font-weight: 700 !important;
+      line-height: 1.55 !important;
+      font-size: 14.5px !important;
+      letter-spacing: 0.15px !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      text-align: center !important;
+      white-space: normal !important;
+      word-wrap: break-word !important;
+      overflow-wrap: break-word !important;
+      display: block;
+      width: 100%;
+    }
+
+    [data-theme="solar"] .prabodha-quote-text {
+      color: #431407 !important;
+      text-shadow: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .prabodha-quote-ticker {
+        margin-top: 8px;
+        padding: 6px 8px 8px 8px;
+        gap: 5px;
+        border-radius: 12px;
+      }
+      .prabodha-quote-spacer {
+        flex: 0 0 26px;
+        width: 26px;
+        height: 26px;
+      }
+      .prabodha-quote-badge {
+        font-size: 11px !important;
+        padding: 2px 6px !important;
+      }
+      .prabodha-quote-num-pill {
+        font-size: 10.5px !important;
+      }
+      .prabodha-quote-body {
+        padding: 0 2px;
+      }
+      .prabodha-quote-text {
+        font-size: 12.5px !important;
+        line-height: 1.45 !important;
+        text-align: center !important;
+      }
+      .prabodha-quote-next-btn {
+        flex: 0 0 26px;
+        width: 26px;
+        height: 26px;
+      }
+      .prabodha-quote-next-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    /* Thraitha Siddhantha Bhagavad Gita Scrolling Link Line */
+    .thraitha-gita-banner {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+      text-decoration: none !important;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(17, 24, 68, 0.96) 0%, rgba(36, 26, 98, 0.96) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.45), 0 0 8px rgba(251, 191, 36, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .thraitha-gita-banner:hover {
+      box-shadow: 0 4px 18px rgba(251, 191, 36, 0.45), 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    [data-theme="solar"] .thraitha-gita-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 55%, #ffedd5 100%) !important;
+      border: 1.5px solid rgba(217, 119, 6, 0.65) !important;
+      box-shadow: 0 3px 12px rgba(180, 83, 9, 0.16) !important;
+    }
+
+    .thraitha-gita-track {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      animation: thraitha-gita-scroll 20s linear infinite;
+      will-change: transform;
+    }
+
+    .thraitha-gita-banner:hover .thraitha-gita-track,
+    .thraitha-gita-banner:focus-visible .thraitha-gita-track {
+      animation-play-state: paused;
+    }
+
+    .thraitha-gita-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding-right: 48px;
+      flex-shrink: 0;
+    }
+
+    .thraitha-gita-thumb {
+      height: 28px;
+      width: auto;
+      border-radius: 3px;
+      border: 1px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .thraitha-gita-text {
+      color: #fef08a;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.15px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="solar"] .thraitha-gita-text {
+      color: #1e1b4b !important;
+      text-shadow: none !important;
+    }
+
+    .thraitha-gita-url {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fde047;
+    }
+
+    [data-theme="solar"] .thraitha-gita-url {
+      background: #1e3a8a !important;
+      border-color: #1d4ed8 !important;
+      color: #ffffff !important;
+    }
+
+    @keyframes thraitha-gita-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thraitha-gita-track {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .thraitha-gita-banner {
+        margin-top: 7px;
+        padding: 5px 0;
+        border-radius: 10px;
+      }
+      .thraitha-gita-thumb {
+        height: 24px;
+      }
+      .thraitha-gita-text {
+        font-size: 12.5px;
+      }
+      .thraitha-gita-url {
+        font-size: 11px;
+        padding: 1.5px 7px;
+      }
+    }
+
+
+
+
+
+
+
+    /* Always glow for Home, Panchangam and Calendar */
+
+
+
+    .nav-home i, .nav-panch i, .nav-cal i, .nav-compare i, .theme-toggle-btn { animation: nav-rainbow 3s linear infinite !important; }
+
+
+
+
+
+
+
+    @keyframes nav-rainbow {
+
+
+
+        0%   { color: #ff4444; text-shadow: 0 0 8px rgba(255,68,68,0.6); }
+
+
+
+        20%  { color: #ff9900; text-shadow: 0 0 8px rgba(255,153,0,0.6); }
+
+
+
+        40%  { color: #ffff00; text-shadow: 0 0 8px rgba(255,255,0,0.6); }
+
+
+
+        60%  { color: #44ff44; text-shadow: 0 0 8px rgba(68,255,68,0.6); }
+
+
+
+        80%  { color: #4488ff; text-shadow: 0 0 8px rgba(68,136,255,0.6); }
+
+
+
+        100% { color: #ff4444; text-shadow: 0 0 8px rgba(255,68,68,0.6); }
+
+
+
+    }
+
+
+
+    
+
+
+
+    /* Loading Overlay */
+
+
+
+    #loading-overlay {
+
+
+
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+
+
+
+        background: rgba(10, 10, 30, 0.95);
+
+
+
+        display: none; flex-direction: column; align-items: center; justify-content: center;
+
+
+
+        z-index: 100000; color: #ffd700; font-family: 'Segoe UI', cursive;
+
+
+
+    }
+
+
+
+    .loader-astro {
+
+
+
+        width: 60px; height: 60px;
+
+
+
+        border: 5px solid rgba(255,215,0,0.2);
+
+
+
+        border-top: 5px solid #ffd700;
+
+
+
+        border-radius: 50%;
+
+
+
+        animation: spin 1s linear infinite, rainbow-border 3s linear infinite;
+
+
+
+        margin-bottom: 20px;
+
+
+
+    }
+
+
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+
+
+    
+
+
+
+    body {
+
+
+
+        padding-bottom: 80px; /* Make space for nav */
+
+
+
+    }
+
+
+
+  </style>
+
 </head>
 
 
@@ -4579,12 +5482,12 @@ body {
     <a id="thraitha-gita-banner" class="thraitha-gita-banner print-hide" href="https://www.thraithashakam.org/" target="_blank" rel="noopener noreferrer" aria-label="{{ _('త్రైత సిద్ధాంత భగవద్గీత చదవండి — శ్రీకృష్ణుని నిజమైన భావం తెలియండి') }}">
       <div class="thraitha-gita-track">
         <span class="thraitha-gita-item">
-          <img src="/static/images/thraitha_bhagavadgita_cover.jpg" alt="{{ _('త్రైత సిద్ధాంత భగవద్గీత') }}" class="thraitha-gita-thumb">
+          <img src="/static/images/thraitha_bhagavadgita_cover.jpg" alt="{{ _('త్రైత సిద్ధాంత భగవద్గీత') }}" class="thraitha-gita-thumb" width="19" height="28" decoding="async">
           <span class="thraitha-gita-text">{{ _('త్రైత సిద్ధాంత భగవద్గీత చదవండి — శ్రీకృష్ణుని నిజమైన భావం తెలియండి') }}</span>
           <span class="thraitha-gita-url">https://www.thraithashakam.org/</span>
         </span>
         <span class="thraitha-gita-item" aria-hidden="true">
-          <img src="/static/images/thraitha_bhagavadgita_cover.jpg" alt="" class="thraitha-gita-thumb">
+          <img src="/static/images/thraitha_bhagavadgita_cover.jpg" alt="" class="thraitha-gita-thumb" width="19" height="28" decoding="async">
           <span class="thraitha-gita-text">{{ _('త్రైత సిద్ధాంత భగవద్గీత చదవండి — శ్రీకృష్ణుని నిజమైన భావం తెలియండి') }}</span>
           <span class="thraitha-gita-url">https://www.thraithashakam.org/</span>
         </span>
@@ -7695,907 +8598,6 @@ body {
 
 
 
-  <style>
-
-
-
-    /* ============================================================
-       UNIFIED FLOATING GOLDEN BOTTOM NAVIGATION BAR (6 PILLS)
-       ============================================================ */
-    .fixed-bottom-bar-nav {
-      position: fixed !important;
-      bottom: max(env(safe-area-inset-bottom, 0px), 12px) !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
-      margin: 0 !important;
-      background: rgba(15, 23, 42, 0.95) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
-      border: 1.5px solid rgba(251, 191, 36, 0.7) !important;
-      border-radius: 18px !important;
-      padding: 6px 10px !important;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(251, 191, 36, 0.3) !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-      z-index: 99999 !important;
-      width: calc(100vw - 40px) !important;
-      max-width: 860px !important;
-      box-sizing: border-box !important;
-      overflow: visible !important;
-    }
-
-    .fixed-bottom-bar-nav > *,
-    .fixed-bottom-bar-nav .nav-dropdown-wrapper {
-      flex: 1 1 0% !important;
-      min-width: 0 !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-item,
-    .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
-      flex: 1 1 0% !important;
-      width: 100% !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      min-width: 0 !important;
-      padding: 0 12px !important;
-      border-radius: 12px !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      cursor: pointer !important;
-      font-family: inherit !important;
-      font-size: 13px !important;
-      font-weight: 700 !important;
-      display: inline-flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 6px !important;
-      color: #ffffff !important;
-      white-space: nowrap !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease !important;
-      box-sizing: border-box !important;
-      text-decoration: none !important;
-      line-height: 1 !important;
-      outline: none !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-item i {
-      font-size: 14px !important;
-      line-height: 1 !important;
-      margin: 0 !important;
-      display: inline-block !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-item:hover {
-      transform: translateY(-2px) scale(1.03) !important;
-      filter: brightness(1.15) !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-item:active {
-      transform: translateY(0) scale(0.98) !important;
-    }
-
-    /* Distinct Royal Gradients for 6 Buttons (All Themes including Light) */
-    .fixed-bottom-bar-nav .nav-home,
-    [data-theme="solar"] .fixed-bottom-bar-nav .nav-home {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-compare,
-    [data-theme="solar"] .fixed-bottom-bar-nav .nav-compare {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-panch,
-    [data-theme="solar"] .fixed-bottom-bar-nav .nav-panch {
-      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%) !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-cal,
-    [data-theme="solar"] .fixed-bottom-bar-nav .nav-cal {
-      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-theme,
-    [data-theme="solar"] .fixed-bottom-bar-nav .nav-theme {
-      background: linear-gradient(135deg, #db2777 0%, #9d174d 100%) !important;
-    }
-
-    .fixed-bottom-bar-nav .nav-lang,
-    [data-theme="solar"] .fixed-bottom-bar-nav .nav-lang {
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
-    }
-
-    /* Active State with Golden Glow Border */
-    .fixed-bottom-bar-nav .nav-item.active {
-      border: 2px solid #ffd700 !important;
-      box-shadow: 0 0 16px rgba(255, 215, 0, 0.7), inset 0 0 6px rgba(255, 215, 0, 0.4) !important;
-      filter: brightness(1.12) !important;
-    }
-
-    /* Drop-Up Wrapper and Popups */
-    .fixed-bottom-bar-nav .nav-dropdown-wrapper {
-      position: relative !important;
-      display: inline-flex !important;
-    }
-
-    .fixed-bottom-bar-nav .drop-up-popup,
-    .fixed-bottom-bar-nav .theme-options,
-    .fixed-bottom-bar-nav .lang-options {
-      position: absolute !important;
-      bottom: calc(100% + 14px) !important;
-      top: auto !important;
-      background: rgba(15, 23, 42, 0.97) !important;
-      backdrop-filter: blur(20px) !important;
-      -webkit-backdrop-filter: blur(20px) !important;
-      border: 2px solid #ffd700 !important;
-      border-radius: 16px !important;
-      padding: 8px !important;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 215, 0, 0.3) !important;
-      z-index: 100000 !important;
-      display: none !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-      max-height: 70vh !important;
-      overflow-y: auto !important;
-      transition: opacity 0.2s ease, transform 0.2s ease !important;
-      transform: translateY(6px) !important;
-      box-sizing: border-box !important;
-    }
-
-    .fixed-bottom-bar-nav .theme-switcher .theme-options {
-      right: -25px !important;
-      left: auto !important;
-      min-width: 175px !important;
-      max-width: 250px !important;
-    }
-
-    .fixed-bottom-bar-nav .language-switcher .lang-options {
-      right: 0 !important;
-      left: auto !important;
-      min-width: 155px !important;
-      max-width: 220px !important;
-    }
-
-    .fixed-bottom-bar-nav .theme-switcher.expanded .theme-options,
-    .fixed-bottom-bar-nav .language-switcher.expanded .lang-options {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 5px !important;
-      opacity: 1 !important;
-      pointer-events: auto !important;
-      transform: translateY(0) !important;
-    }
-
-    .fixed-bottom-bar-nav .drop-up-popup .theme-btn,
-    .fixed-bottom-bar-nav .drop-up-popup .lang-btn {
-      width: 100% !important;
-      height: 36px !important;
-      min-height: 36px !important;
-      max-height: 36px !important;
-      border-radius: 12px !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      gap: 8px !important;
-      padding: 0 12px !important;
-      font-size: 13px !important;
-      font-weight: 700 !important;
-      box-sizing: border-box !important;
-      text-decoration: none !important;
-      cursor: pointer !important;
-      transition: all 0.2s ease !important;
-      outline: none !important;
-    }
-
-    .fixed-bottom-bar-nav .drop-up-popup .theme-btn:hover,
-    .fixed-bottom-bar-nav .drop-up-popup .lang-btn:hover {
-      transform: translateX(3px) !important;
-      filter: brightness(1.2) !important;
-    }
-
-    @media screen and (min-width: 601px) and (max-width: 768px) {
-      .fixed-bottom-bar-nav {
-        bottom: max(env(safe-area-inset-bottom, 0px), 8px) !important;
-        padding: 5px 8px !important;
-        gap: 5px !important;
-        width: calc(100vw - 30px) !important;
-        max-width: 860px !important;
-        border-radius: 18px !important;
-      }
-      .fixed-bottom-bar-nav .nav-item,
-      .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
-        height: 38px !important;
-        min-height: 38px !important;
-        max-height: 38px !important;
-        min-width: 0 !important;
-        padding: 0 6px !important;
-        font-size: 11.5px !important;
-        gap: 4px !important;
-        border-radius: 12px !important;
-      }
-      .fixed-bottom-bar-nav .nav-item i {
-        font-size: 12px !important;
-      }
-      .fixed-bottom-bar-nav .theme-switcher .theme-options {
-        right: -15px !important;
-      }
-    }
-
-    @media screen and (max-width: 600px) {
-      .fixed-bottom-bar-nav {
-        position: fixed !important;
-        left: 8px !important;
-        right: 8px !important;
-        width: auto !important;
-        max-width: calc(100vw - 16px) !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        transform: none !important;
-        bottom: max(env(safe-area-inset-bottom, 0px), 8px) !important;
-        padding: 4px 5px !important;
-        gap: 3px !important;
-        border-radius: 18px !important;
-        display: grid !important;
-        grid-auto-flow: column !important;
-        grid-auto-columns: 1fr !important;
-        align-items: center !important;
-        box-sizing: border-box !important;
-        z-index: 99999 !important;
-        overflow: visible !important;
-      }
-
-      .fixed-bottom-bar-nav > * {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        height: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex: none !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-dropdown-wrapper {
-        position: relative !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        height: 100% !important;
-        display: flex !important;
-        box-sizing: border-box !important;
-        flex: none !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-item,
-      .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        height: 52px !important;
-        min-height: 52px !important;
-        max-height: 52px !important;
-        padding: 4px 1px !important;
-        margin: 0 !important;
-        flex: 1 1 100% !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 2px !important;
-        border-radius: 12px !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
-        text-decoration: none !important;
-      }
-
-      /* All 6 buttons strictly uniform in shape - no asymmetrical end corners */
-      .fixed-bottom-bar-nav > :first-child.nav-item,
-      .fixed-bottom-bar-nav > :first-child .nav-item,
-      .fixed-bottom-bar-nav > :last-child.nav-item,
-      .fixed-bottom-bar-nav > :last-child .nav-item {
-        border-radius: 12px !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-item i {
-        font-size: 15px !important;
-        height: 16px !important;
-        line-height: 16px !important;
-        width: 100% !important;
-        display: block !important;
-        margin: 0 auto !important;
-        padding: 0 !important;
-        flex-shrink: 0 !important;
-        text-align: center !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-item span {
-        font-size: 9.5px !important;
-        line-height: 1.25 !important;
-        height: 14px !important;
-        max-height: 14px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        display: block !important;
-        text-align: center !important;
-        margin: 0 !important;
-        padding: 0 1px !important;
-        flex-shrink: 0 !important;
-        letter-spacing: -0.2px !important;
-      }
-
-      .fixed-bottom-bar-nav .drop-up-popup,
-      .fixed-bottom-bar-nav .theme-options,
-      .fixed-bottom-bar-nav .lang-options {
-        position: absolute !important;
-        bottom: calc(100% + 10px) !important;
-        right: 0 !important;
-        left: auto !important;
-        max-width: calc(100vw - 20px) !important;
-        min-width: 175px !important;
-        box-sizing: border-box !important;
-        z-index: 100000 !important;
-      }
-    }
-
-    @media screen and (max-width: 360px) {
-      .fixed-bottom-bar-nav {
-        left: 4px !important;
-        right: 4px !important;
-        padding: 3px 2px !important;
-        gap: 2px !important;
-        border-radius: 14px !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-item,
-      .fixed-bottom-bar-nav .nav-dropdown-wrapper > .nav-item {
-        height: 50px !important;
-        min-height: 50px !important;
-        max-height: 52px !important;
-        padding: 3px 1px !important;
-        gap: 2px !important;
-        border-radius: 10px !important;
-      }
-
-      .fixed-bottom-bar-nav > :first-child.nav-item,
-      .fixed-bottom-bar-nav > :first-child .nav-item,
-      .fixed-bottom-bar-nav > :last-child.nav-item,
-      .fixed-bottom-bar-nav > :last-child .nav-item {
-        border-radius: 10px !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-item i {
-        font-size: 14px !important;
-        height: 15px !important;
-        line-height: 15px !important;
-        display: block !important;
-        margin: 0 auto !important;
-        padding: 0 !important;
-        flex-shrink: 0 !important;
-        text-align: center !important;
-      }
-
-      .fixed-bottom-bar-nav .nav-item span {
-        font-size: 8.5px !important;
-        height: 13px !important;
-        max-height: 13px !important;
-        line-height: 1.2 !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        display: block !important;
-        text-align: center !important;
-        margin: 0 !important;
-        padding: 0 1px !important;
-        flex-shrink: 0 !important;
-        letter-spacing: -0.2px !important;
-      }
-    }
-
-    @media print {
-      .fixed-bottom-bar-nav,
-      .prabodha-quote-ticker,
-      .thraitha-gita-banner {
-        display: none !important;
-      }
-    }
-
-    /* Rainbow Glow Animation for Prabodha Tharangaalu Border */
-    @keyframes prabodha-rainbow-glow {
-      0% {
-        border-color: #ef4444;
-        box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45), 0 0 10px rgba(239, 68, 68, 0.35);
-      }
-      17% {
-        border-color: #f97316;
-        box-shadow: 0 4px 18px rgba(249, 115, 22, 0.45), 0 0 10px rgba(249, 115, 22, 0.35);
-      }
-      33% {
-        border-color: #eab308;
-        box-shadow: 0 4px 18px rgba(234, 179, 8, 0.45), 0 0 10px rgba(234, 179, 8, 0.35);
-      }
-      50% {
-        border-color: #10b981;
-        box-shadow: 0 4px 18px rgba(16, 185, 129, 0.45), 0 0 10px rgba(16, 185, 129, 0.35);
-      }
-      67% {
-        border-color: #06b6d4;
-        box-shadow: 0 4px 18px rgba(6, 182, 212, 0.45), 0 0 10px rgba(6, 182, 212, 0.35);
-      }
-      83% {
-        border-color: #8b5cf6;
-        box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45), 0 0 10px rgba(139, 92, 246, 0.35);
-      }
-      100% {
-        border-color: #ef4444;
-        box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45), 0 0 10px rgba(239, 68, 68, 0.35);
-      }
-    }
-
-    /* Prabodha Tharangaalu Highlighted Full Quote Display Card */
-    .prabodha-quote-ticker {
-      width: 100%;
-      margin-top: 8px;
-      padding: 8px 12px 10px 12px;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-sizing: border-box;
-      background: linear-gradient(135deg, rgba(26, 16, 61, 0.98) 0%, rgba(46, 26, 107, 0.95) 45%, rgba(15, 23, 42, 0.98) 100%);
-      border: 2.5px solid #ef4444 !important;
-      animation: prabodha-rainbow-glow 7s linear infinite !important;
-      color: #fef08a;
-      position: relative;
-    }
-
-    [data-theme="solar"] .prabodha-quote-ticker {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fed7aa 100%) !important;
-      border: 2.5px solid #ef4444 !important;
-      animation: prabodha-rainbow-glow 7s linear infinite !important;
-      color: #431407 !important;
-    }
-
-    .prabodha-quote-header-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .prabodha-quote-spacer {
-      flex: 0 0 30px;
-      width: 30px;
-      height: 30px;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .prabodha-quote-badge-wrap {
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .prabodha-quote-badge {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 5px !important;
-      padding: 3px 10px !important;
-      border-radius: 14px !important;
-      font-weight: 800 !important;
-      font-size: 12.5px !important;
-      margin: 0 !important;
-      vertical-align: middle !important;
-      letter-spacing: 0.15px !important;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #0f172a;
-      border: 1.5px solid #fef08a;
-      box-shadow: 0 2px 8px rgba(251, 191, 36, 0.45);
-      white-space: nowrap !important;
-    }
-
-    [data-theme="solar"] .prabodha-quote-badge {
-      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
-      color: #ffffff !important;
-      border: 1.5px solid #fed7aa !important;
-      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35) !important;
-    }
-
-    .prabodha-quote-num-pill {
-      font-weight: 900 !important;
-      font-size: 11.5px !important;
-      padding: 0 4px !important;
-      border-radius: 8px !important;
-      display: inline-block !important;
-      background: rgba(15, 23, 42, 0.25);
-      color: #0f172a;
-    }
-
-    [data-theme="solar"] .prabodha-quote-num-pill {
-      background: rgba(255, 255, 255, 0.28) !important;
-      color: #ffffff !important;
-    }
-
-    .prabodha-quote-next-btn {
-      flex: 0 0 30px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid #fef08a;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #0f172a;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.2s ease;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
-      z-index: 2;
-    }
-
-    .prabodha-quote-next-btn:hover {
-      transform: scale(1.14);
-      background: linear-gradient(135deg, #ffd700 0%, #fbbf24 100%);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.85);
-    }
-
-    .prabodha-quote-next-btn:active {
-      transform: scale(0.92);
-    }
-
-    [data-theme="solar"] .prabodha-quote-next-btn {
-      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
-      color: #ffffff !important;
-      border: 1.5px solid #fed7aa !important;
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.4) !important;
-    }
-
-    [data-theme="solar"] .prabodha-quote-next-btn:hover {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
-      border-color: #ffd700 !important;
-      transform: scale(1.14) !important;
-      box-shadow: 0 3px 12px rgba(234, 88, 12, 0.6) !important;
-    }
-
-    .prabodha-quote-body {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center !important;
-      padding: 2px 6px 4px 6px;
-      box-sizing: border-box;
-    }
-
-    .prabodha-quote-text {
-      color: #fef08a;
-      font-weight: 700 !important;
-      line-height: 1.55 !important;
-      font-size: 14.5px !important;
-      letter-spacing: 0.15px !important;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-      text-align: center !important;
-      white-space: normal !important;
-      word-wrap: break-word !important;
-      overflow-wrap: break-word !important;
-      display: block;
-      width: 100%;
-    }
-
-    [data-theme="solar"] .prabodha-quote-text {
-      color: #431407 !important;
-      text-shadow: none !important;
-    }
-
-    @media (max-width: 600px) {
-      .prabodha-quote-ticker {
-        margin-top: 8px;
-        padding: 6px 8px 8px 8px;
-        gap: 5px;
-        border-radius: 12px;
-      }
-      .prabodha-quote-spacer {
-        flex: 0 0 26px;
-        width: 26px;
-        height: 26px;
-      }
-      .prabodha-quote-badge {
-        font-size: 11px !important;
-        padding: 2px 6px !important;
-      }
-      .prabodha-quote-num-pill {
-        font-size: 10.5px !important;
-      }
-      .prabodha-quote-body {
-        padding: 0 2px;
-      }
-      .prabodha-quote-text {
-        font-size: 12.5px !important;
-        line-height: 1.45 !important;
-        text-align: center !important;
-      }
-      .prabodha-quote-next-btn {
-        flex: 0 0 26px;
-        width: 26px;
-        height: 26px;
-      }
-      .prabodha-quote-next-btn svg {
-        width: 14px;
-        height: 14px;
-      }
-    }
-
-    /* Thraitha Siddhantha Bhagavad Gita Scrolling Link Line */
-    .thraitha-gita-banner {
-      display: block;
-      width: 100%;
-      margin-top: 8px;
-      padding: 6px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      white-space: nowrap;
-      box-sizing: border-box;
-      text-decoration: none !important;
-      cursor: pointer;
-      background: linear-gradient(135deg, rgba(17, 24, 68, 0.96) 0%, rgba(36, 26, 98, 0.96) 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.72);
-      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.45), 0 0 8px rgba(251, 191, 36, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .thraitha-gita-banner:hover {
-      box-shadow: 0 4px 18px rgba(251, 191, 36, 0.45), 0 0 12px rgba(251, 191, 36, 0.35);
-    }
-
-    [data-theme="solar"] .thraitha-gita-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 55%, #ffedd5 100%) !important;
-      border: 1.5px solid rgba(217, 119, 6, 0.65) !important;
-      box-shadow: 0 3px 12px rgba(180, 83, 9, 0.16) !important;
-    }
-
-    .thraitha-gita-track {
-      display: inline-flex;
-      align-items: center;
-      width: max-content;
-      animation: thraitha-gita-scroll 20s linear infinite;
-      will-change: transform;
-    }
-
-    .thraitha-gita-banner:hover .thraitha-gita-track,
-    .thraitha-gita-banner:focus-visible .thraitha-gita-track {
-      animation-play-state: paused;
-    }
-
-    .thraitha-gita-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding-right: 48px;
-      flex-shrink: 0;
-    }
-
-    .thraitha-gita-thumb {
-      height: 28px;
-      width: auto;
-      border-radius: 3px;
-      border: 1px solid rgba(251, 191, 36, 0.85);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-      object-fit: cover;
-      flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .thraitha-gita-text {
-      color: #fef08a;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.15px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-    }
-
-    [data-theme="solar"] .thraitha-gita-text {
-      color: #1e1b4b !important;
-      text-shadow: none !important;
-    }
-
-    .thraitha-gita-url {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(251, 191, 36, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.65);
-      color: #fde047;
-    }
-
-    [data-theme="solar"] .thraitha-gita-url {
-      background: #1e3a8a !important;
-      border-color: #1d4ed8 !important;
-      color: #ffffff !important;
-    }
-
-    @keyframes thraitha-gita-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .thraitha-gita-track {
-        animation: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .thraitha-gita-banner {
-        margin-top: 7px;
-        padding: 5px 0;
-        border-radius: 10px;
-      }
-      .thraitha-gita-thumb {
-        height: 24px;
-      }
-      .thraitha-gita-text {
-        font-size: 12.5px;
-      }
-      .thraitha-gita-url {
-        font-size: 11px;
-        padding: 1.5px 7px;
-      }
-    }
-
-
-
-
-
-
-
-    /* Always glow for Home, Panchangam and Calendar */
-
-
-
-    .nav-home i, .nav-panch i, .nav-cal i, .nav-compare i, .theme-toggle-btn { animation: nav-rainbow 3s linear infinite !important; }
-
-
-
-
-
-
-
-    @keyframes nav-rainbow {
-
-
-
-        0%   { color: #ff4444; text-shadow: 0 0 8px rgba(255,68,68,0.6); }
-
-
-
-        20%  { color: #ff9900; text-shadow: 0 0 8px rgba(255,153,0,0.6); }
-
-
-
-        40%  { color: #ffff00; text-shadow: 0 0 8px rgba(255,255,0,0.6); }
-
-
-
-        60%  { color: #44ff44; text-shadow: 0 0 8px rgba(68,255,68,0.6); }
-
-
-
-        80%  { color: #4488ff; text-shadow: 0 0 8px rgba(68,136,255,0.6); }
-
-
-
-        100% { color: #ff4444; text-shadow: 0 0 8px rgba(255,68,68,0.6); }
-
-
-
-    }
-
-
-
-    
-
-
-
-    /* Loading Overlay */
-
-
-
-    #loading-overlay {
-
-
-
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-
-
-
-        background: rgba(10, 10, 30, 0.95);
-
-
-
-        display: none; flex-direction: column; align-items: center; justify-content: center;
-
-
-
-        z-index: 100000; color: #ffd700; font-family: 'Segoe UI', cursive;
-
-
-
-    }
-
-
-
-    .loader-astro {
-
-
-
-        width: 60px; height: 60px;
-
-
-
-        border: 5px solid rgba(255,215,0,0.2);
-
-
-
-        border-top: 5px solid #ffd700;
-
-
-
-        border-radius: 50%;
-
-
-
-        animation: spin 1s linear infinite, rainbow-border 3s linear infinite;
-
-
-
-        margin-bottom: 20px;
-
-
-
-    }
-
-
-
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-
-
-    
-
-
-
-    body {
-
-
-
-        padding-bottom: 80px; /* Make space for nav */
-
-
-
-    }
-
-
-
-  </style>
 
 
 
