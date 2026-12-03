@@ -2115,7 +2115,7 @@
         @media print {
   @page {
     size: A4 portrait;
-    margin: 3.5mm 4mm 8mm 4mm;
+    margin: 3.5mm 4mm 3.5mm 4mm;
   }
 
   /* Force clean light/white print backgrounds across ALL themes (100% Theme Immunity) */
@@ -2710,7 +2710,7 @@
   /* +10% larger typography while keeping strict 2-page PDF across languages and removing empty card gap */
   @page {
     size: A4 portrait !important;
-    margin: 2.5mm 3.5mm 8mm 3.5mm !important;
+    margin: 2.5mm 3.5mm !important;
   }
   #chart3-page-1 .data-table,
   #chart3-page-1 .unified-varga-table {
@@ -4533,7 +4533,7 @@ body {
 @media print {
   @page {
     size: A4 portrait !important;
-    margin: 4mm 5mm 8mm 5mm !important;
+    margin: 4mm 5mm !important;
   }
   html, body, .container {
     padding-bottom: 0 !important;
@@ -4586,7 +4586,7 @@ body {
   @page {
     size: A4 portrait !important;
     margin-top: 11mm !important;
-    margin-bottom: 8mm !important;
+    margin-bottom: 3.5mm !important;
     margin-left: 3.5mm !important;
     margin-right: 3.5mm !important;
   }
@@ -6126,7 +6126,6 @@ if (typeof doSharePDF === 'undefined') { function doSharePDF() { triggerUniversa
 })();
 </script>
 
-{% include "partials/pdf_footer.html" %}
 </body>
 
 </html>
