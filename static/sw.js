@@ -1,4 +1,4 @@
-const CACHE_NAME = 'telugu-astrology-v2';
+const CACHE_NAME = 'telugu-astrology-v3';
 const urlsToCache = [
   '/static/manifest.json',
   '/static/icons/icon-192x192.png',
