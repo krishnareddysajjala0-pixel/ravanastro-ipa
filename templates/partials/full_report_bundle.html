@@ -9,7 +9,7 @@
   /* Page size and base resets */
   @page {
     size: A4 portrait;
-    margin: 4mm 6mm !important;
+    margin: 4mm 6mm 8mm 6mm !important;
   }
 
   body[data-print-mode="full-report"] #full-report-print-container {
@@ -1666,7 +1666,7 @@
 
         size: A4 portrait;
 
-        margin: 6mm 8mm;
+        margin: 6mm 8mm 8mm 8mm;
 
       }
 
@@ -3389,7 +3389,7 @@ html, body {
 @media print {
   @page {
     size: A4 portrait !important;
-    margin: 6mm 8mm !important;
+    margin: 6mm 8mm 8mm 8mm !important;
   }
 
   html, body {
@@ -4067,7 +4067,7 @@ body.mobile-pdf-rendering .center-box {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 4mm 5mm 4mm 5mm !important;
+    margin: 4mm 5mm 8mm 5mm !important;
   }
 
   /* Collapse non-print elements */
@@ -7659,7 +7659,7 @@ body.mobile-pdf-rendering .center-box {
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 4mm 6mm !important;
+                margin: 4mm 6mm 8mm 6mm !important;
             }
 
             /* Reset all decorative effects */
@@ -9482,7 +9482,7 @@ body.mobile-pdf-rendering .center-box {
 
 
 
-        @page { size: A4 portrait; margin: 4mm 6mm !important; }
+        @page { size: A4 portrait; margin: 4mm 6mm 8mm 6mm !important; }
 
 
 
@@ -10613,7 +10613,7 @@ body {
 @media print {
     @page {
         size: A4 portrait;
-        margin: 4mm 6mm !important;
+        margin: 4mm 6mm 8mm 6mm !important;
     }
     .print-break-before {
         page-break-before: always !important;
@@ -10741,7 +10741,7 @@ body {
 @media print {
     @page {
         size: A4 portrait !important;
-        margin: 3mm 5mm !important;
+        margin: 3mm 5mm 8mm 5mm !important;
     }
 
     html, body, .glow-container, .container {
@@ -11754,53 +11754,9 @@ body {
 
         }
 
-        .header {
+        /* Removed leaking card .header styles */
 
-            text-align: center;
-
-            margin-bottom: 25px;
-
-            padding: 30px;
-
-            background: linear-gradient(135deg, rgba(25, 30, 45, 0.8), rgba(15, 20, 30, 0.9));
-
-            backdrop-filter: blur(20px);
-
-            -webkit-backdrop-filter: blur(20px);
-
-            border-radius: 24px;
-
-            border: 1px solid var(--card-border);
-
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-
-            position: relative;
-
-            overflow: hidden;
-
-        }
-
-        .header::before {
-
-            content: '';
-
-            position: absolute;
-
-            top: 0;
-
-            left: 0;
-
-            right: 0;
-
-            height: 5px;
-
-            background: linear-gradient(90deg, #FF416C, #FF4B2B, #f12711, #f5af19, #8E2DE2, #4A00E0);
-
-            background-size: 300% 300%;
-
-            animation: gradientShift 5s ease infinite;
-
-        }
+        /* Removed leaking .header::before */
 
         @keyframes gradientShift {
 
@@ -13136,7 +13092,7 @@ body {
         @media print {
   @page {
     size: A4 portrait;
-    margin: 3.5mm 4mm 3.5mm 4mm;
+    margin: 3.5mm 4mm 8mm 4mm;
   }
 
   /* Force clean light/white print backgrounds across ALL themes (100% Theme Immunity) */
@@ -13731,7 +13687,7 @@ body {
   /* +10% larger typography while keeping strict 2-page PDF across languages and removing empty card gap */
   @page {
     size: A4 portrait !important;
-    margin: 2.5mm 3.5mm !important;
+    margin: 2.5mm 3.5mm 8mm 3.5mm !important;
   }
   #chart3-page-1 .data-table,
   #chart3-page-1 .unified-varga-table {
@@ -15575,7 +15531,7 @@ body {
 @media print {
   @page {
     size: A4 portrait !important;
-    margin: 4mm 5mm !important;
+    margin: 4mm 5mm 8mm 5mm !important;
   }
   html, body, .container {
     padding-bottom: 0 !important;
@@ -15632,7 +15588,7 @@ body {
   @page {
     size: A4 portrait !important;
     margin-top: 11mm !important;
-    margin-bottom: 3.5mm !important;
+    margin-bottom: 8mm !important;
     margin-left: 3.5mm !important;
     margin-right: 3.5mm !important;
   }

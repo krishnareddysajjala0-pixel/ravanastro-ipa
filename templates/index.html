@@ -4575,6 +4575,22 @@ body {
       </div>
     </div>
 
+    <!-- Thraitha Siddhantha Bhagavad Gita Scrolling Link Line -->
+    <a id="thraitha-gita-banner" class="thraitha-gita-banner print-hide" href="https://www.thraithashakam.org/" target="_blank" rel="noopener noreferrer" aria-label="{{ _('త్రైత సిద్ధాంత భగవద్గీత చదవండి — శ్రీకృష్ణుని నిజమైన భావం తెలియండి') }}">
+      <div class="thraitha-gita-track">
+        <span class="thraitha-gita-item">
+          <img src="/static/images/thraitha_bhagavadgita_cover.jpg" alt="{{ _('త్రైత సిద్ధాంత భగవద్గీత') }}" class="thraitha-gita-thumb">
+          <span class="thraitha-gita-text">{{ _('త్రైత సిద్ధాంత భగవద్గీత చదవండి — శ్రీకృష్ణుని నిజమైన భావం తెలియండి') }}</span>
+          <span class="thraitha-gita-url">https://www.thraithashakam.org/</span>
+        </span>
+        <span class="thraitha-gita-item" aria-hidden="true">
+          <img src="/static/images/thraitha_bhagavadgita_cover.jpg" alt="" class="thraitha-gita-thumb">
+          <span class="thraitha-gita-text">{{ _('త్రైత సిద్ధాంత భగవద్గీత చదవండి — శ్రీకృష్ణుని నిజమైన భావం తెలియండి') }}</span>
+          <span class="thraitha-gita-url">https://www.thraithashakam.org/</span>
+        </span>
+      </div>
+    </a>
+
   </div>
 
 
@@ -8087,7 +8103,8 @@ body {
 
     @media print {
       .fixed-bottom-bar-nav,
-      .prabodha-quote-ticker {
+      .prabodha-quote-ticker,
+      .thraitha-gita-banner {
         display: none !important;
       }
     }
@@ -8321,6 +8338,126 @@ body {
       .prabodha-quote-next-btn svg {
         width: 14px;
         height: 14px;
+      }
+    }
+
+    /* Thraitha Siddhantha Bhagavad Gita Scrolling Link Line */
+    .thraitha-gita-banner {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+      text-decoration: none !important;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(17, 24, 68, 0.96) 0%, rgba(36, 26, 98, 0.96) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.45), 0 0 8px rgba(251, 191, 36, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .thraitha-gita-banner:hover {
+      box-shadow: 0 4px 18px rgba(251, 191, 36, 0.45), 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    [data-theme="solar"] .thraitha-gita-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 55%, #ffedd5 100%) !important;
+      border: 1.5px solid rgba(217, 119, 6, 0.65) !important;
+      box-shadow: 0 3px 12px rgba(180, 83, 9, 0.16) !important;
+    }
+
+    .thraitha-gita-track {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      animation: thraitha-gita-scroll 20s linear infinite;
+      will-change: transform;
+    }
+
+    .thraitha-gita-banner:hover .thraitha-gita-track,
+    .thraitha-gita-banner:focus-visible .thraitha-gita-track {
+      animation-play-state: paused;
+    }
+
+    .thraitha-gita-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding-right: 48px;
+      flex-shrink: 0;
+    }
+
+    .thraitha-gita-thumb {
+      height: 28px;
+      width: auto;
+      border-radius: 3px;
+      border: 1px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .thraitha-gita-text {
+      color: #fef08a;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.15px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="solar"] .thraitha-gita-text {
+      color: #1e1b4b !important;
+      text-shadow: none !important;
+    }
+
+    .thraitha-gita-url {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fde047;
+    }
+
+    [data-theme="solar"] .thraitha-gita-url {
+      background: #1e3a8a !important;
+      border-color: #1d4ed8 !important;
+      color: #ffffff !important;
+    }
+
+    @keyframes thraitha-gita-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thraitha-gita-track {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .thraitha-gita-banner {
+        margin-top: 7px;
+        padding: 5px 0;
+        border-radius: 10px;
+      }
+      .thraitha-gita-thumb {
+        height: 24px;
+      }
+      .thraitha-gita-text {
+        font-size: 12.5px;
+      }
+      .thraitha-gita-url {
+        font-size: 11px;
+        padding: 1.5px 7px;
       }
     }
 
@@ -9530,6 +9667,7 @@ if (typeof doSharePDF === 'undefined') { function doSharePDF() { triggerUniversa
 })();
 </script>
 
+{% include "partials/pdf_footer.html" %}
 </body>
 
 

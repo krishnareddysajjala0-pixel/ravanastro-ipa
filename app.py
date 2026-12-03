@@ -10,6 +10,8 @@ import base64
 import json
 import re
 import time
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 
 try:
     from dotenv import load_dotenv
@@ -940,6 +942,15 @@ LOCAL_CITIES = [
     {"display_name": "Eluru, Andhra Pradesh, India", "lat": 16.7107, "lon": 81.0952, "country_code": "in"},
     {"display_name": "Ongole, Andhra Pradesh, India", "lat": 15.5057, "lon": 80.0499, "country_code": "in"},
     {"display_name": "Nandyal, Andhra Pradesh, India", "lat": 15.4886, "lon": 78.4836, "country_code": "in"},
+    {"display_name": "Proddatur, Andhra Pradesh, India", "lat": 14.7502, "lon": 78.5481, "country_code": "in"},
+    {"display_name": "Srikalahasti, Tirupati District, Andhra Pradesh, India", "lat": 13.7518, "lon": 79.7002, "country_code": "in"},
+    {"display_name": "Kandukur, Nellore District, Andhra Pradesh, India", "lat": 15.2145, "lon": 79.9036, "country_code": "in"},
+    {"display_name": "Tadipatri, Anantapur District, Andhra Pradesh, India", "lat": 14.9091, "lon": 78.0092, "country_code": "in"},
+    {"display_name": "Tadepalligudem, West Godavari District, Andhra Pradesh, India", "lat": 16.8146, "lon": 81.5272, "country_code": "in"},
+    {"display_name": "Narasaraopet, Palnadu, Andhra Pradesh, India", "lat": 16.2349, "lon": 80.0491, "country_code": "in"},
+    {"display_name": "Kavali, Nellore District, Andhra Pradesh, India", "lat": 14.9132, "lon": 79.9930, "country_code": "in"},
+    {"display_name": "Chirala, Bapatla, Andhra Pradesh, India", "lat": 15.8246, "lon": 80.3522, "country_code": "in"},
+    {"display_name": "Amalapuram, Konaseema, Andhra Pradesh, India", "lat": 16.5787, "lon": 82.0061, "country_code": "in"},
     {"display_name": "Machilipatnam, Andhra Pradesh, India", "lat": 16.1875, "lon": 81.1389, "country_code": "in"},
     {"display_name": "Tenali, Andhra Pradesh, India", "lat": 16.2437, "lon": 80.6400, "country_code": "in"},
     {"display_name": "Chittoor, Andhra Pradesh, India", "lat": 13.2172, "lon": 79.1003, "country_code": "in"},
@@ -954,6 +965,7 @@ LOCAL_CITIES = [
     {"display_name": "Siddipet, Telangana, India", "lat": 18.1018, "lon": 78.8520, "country_code": "in"},
     {"display_name": "Mancherial, Telangana, India", "lat": 18.8679, "lon": 79.4639, "country_code": "in"},
     {"display_name": "Adilabad, Telangana, India", "lat": 19.6641, "lon": 78.5320, "country_code": "in"},
+    {"display_name": "Miryalaguda, Nalgonda, Telangana, India", "lat": 16.8758, "lon": 79.5665, "country_code": "in"},
     {"display_name": "Bengaluru (Bangalore), Karnataka, India", "lat": 12.9716, "lon": 77.5946, "country_code": "in"},
     {"display_name": "Chennai (Madras), Tamil Nadu, India", "lat": 13.0827, "lon": 80.2707, "country_code": "in"},
     {"display_name": "Mumbai (Bombay), Maharashtra, India", "lat": 19.0760, "lon": 72.8777, "country_code": "in"},
@@ -981,10 +993,47 @@ LOCAL_CITIES = [
     {"display_name": "Singapore", "lat": 1.3521, "lon": 103.8198, "country_code": "sg"}
 ]
 
+COUNTRY_CENTERS = {
+    "in": (20.5937, 78.9629),
+    "us": (39.8283, -98.5795),
+    "gb": (54.0000, -2.0000),
+    "ae": (24.2000, 54.5000),
+    "au": (-25.2744, 133.7751),
+    "ca": (56.1304, -106.3468),
+    "sg": (1.3521, 103.8198),
+}
+
+VALID_PLACE_OSM_KEYS = {"place", "boundary"}
+VALID_PLACE_OSM_VALUES = {
+    "city", "town", "village", "hamlet", "suburb", "quarter",
+    "neighbourhood", "locality", "municipality", "county",
+    "district", "administrative", "state", "region"
+}
+
+
+def _fold_ascii(text):
+    """Strip Latin diacritical marks (e.g. Kandukūr -> Kandukur) while keeping Indic scripts intact."""
+    if not text:
+        return ""
+    out = []
+    for ch in str(text):
+        if ord(ch) < 128:
+            out.append(ch)
+        else:
+            decomp = unicodedata.normalize("NFKD", ch)
+            base = "".join(c for c in decomp if not unicodedata.combining(c))
+            if base and all(("a" <= c.lower() <= "z") or c in " -'" for c in base):
+                out.append(base)
+            else:
+                out.append(ch)
+    return "".join(out)
+
+
 def _clean_place_part(text):
     """Normalize OSM/Nominatim casing typos (e.g., TadIpatri -> Tadipatri) and extra whitespace."""
     if not text:
         return ""
+    text = _fold_ascii(text)
     cleaned_words = []
     for idx, word in enumerate(str(text).split()):
         if not word:
@@ -1003,28 +1052,14 @@ def _clean_place_part(text):
     return " ".join(cleaned_words)
 
 
-def _format_nominatim_place(item):
-    """Format Nominatim address into a clean, consistent 'Place, [Area], District, State, Country' string."""
-    addr = item.get("address") or {}
-    raw_first = (item.get("display_name") or "").split(",")[0].strip()
+def _dedupe_place_hierarchy(settlement, county="", district="", state="", country="", fallback=""):
+    """Join Settlement, County, District, State, Country cleanly without redundant prefixes."""
+    settlement = _clean_place_part(settlement)
+    county = _clean_place_part(county)
+    district = _clean_place_part(district)
+    state = _clean_place_part(state)
+    country = _clean_place_part(country)
 
-    settlement = _clean_place_part(
-        addr.get("village")
-        or addr.get("town")
-        or addr.get("city")
-        or addr.get("hamlet")
-        or addr.get("municipality")
-        or addr.get("suburb")
-        or addr.get("county")
-        or item.get("name")
-        or raw_first
-    )
-    county = _clean_place_part(addr.get("county") or "")
-    district = _clean_place_part(addr.get("state_district") or "")
-    state = _clean_place_part(addr.get("state") or "")
-    country = _clean_place_part(addr.get("country") or "")
-
-    # Strip urban/noise suffixes when matching redundancy
     sett_low = settlement.lower()
     parts = []
     seen_parts = set()
@@ -1053,12 +1088,197 @@ def _format_nominatim_place(item):
         _add(state)
     _add(country)
 
-    formatted = ", ".join([p for p in parts if p])
+    formatted = ", ".join(parts)
     if formatted:
         return formatted
-    # Fallback: clean comma-separated segments without postcode noise
-    raw_parts = [_clean_place_part(p) for p in (item.get("display_name") or "").split(",") if p.strip() and not p.strip().isdigit()]
-    return ", ".join(raw_parts)
+    if fallback:
+        raw_parts = [_clean_place_part(p) for p in fallback.split(",") if p.strip() and not p.strip().isdigit()]
+        return ", ".join(raw_parts)
+    return ""
+
+
+def _format_nominatim_place(item):
+    """Format Nominatim address into a clean, consistent 'Place, [Area], District, State, Country' string."""
+    addr = item.get("address") or {}
+    raw_first = (item.get("display_name") or "").split(",")[0].strip()
+    settlement = (
+        addr.get("village")
+        or addr.get("town")
+        or addr.get("city")
+        or addr.get("hamlet")
+        or addr.get("municipality")
+        or addr.get("suburb")
+        or addr.get("county")
+        or item.get("name")
+        or raw_first
+    )
+    return _dedupe_place_hierarchy(
+        settlement,
+        county=addr.get("county") or "",
+        district=addr.get("state_district") or "",
+        state=addr.get("state") or "",
+        country=addr.get("country") or "",
+        fallback=item.get("display_name") or "",
+    )
+
+
+def _fetch_open_meteo_places(q, country):
+    """Prefix-based global city/town/village autocomplete via Open-Meteo GeoNames API."""
+    out = []
+    q_city = q.split(",")[0].strip() or q
+    if len(q_city) < 2:
+        return out
+    try:
+        url = (
+            f"https://geocoding-api.open-meteo.com/v1/search"
+            f"?name={requests.utils.quote(q_city)}&count=30&language=en&format=json"
+        )
+        if country and len(country) == 2 and country.isalpha():
+            url += f"&countryCode={country.upper()}"
+        resp = requests.get(url, timeout=2.2)
+        if resp.status_code != 200:
+            return out
+        for item in resp.json().get("results") or []:
+            item_cc = (item.get("country_code") or "").lower()
+            if country and item_cc != country:
+                continue
+            d_name = _dedupe_place_hierarchy(
+                item.get("name") or "",
+                county=item.get("admin3") or "",
+                district=item.get("admin2") or "",
+                state=item.get("admin1") or "",
+                country=item.get("country") or "",
+            )
+            if not d_name:
+                continue
+            pop = int(item.get("population") or 0)
+            fc = (item.get("feature_code") or "").upper()
+            base_prom = 3000 if fc in ("PPLC", "PPLA") else (2000 if fc in ("PPLA2", "PPLA3") else 600)
+            out.append({
+                "display_name": d_name,
+                "lat": float(item.get("latitude", 0)),
+                "lon": float(item.get("longitude", 0)),
+                "type": "city" if pop >= 100000 else ("town" if pop >= 15000 else "village"),
+                "country_code": item_cc,
+                "_prominence": base_prom + min(pop // 500, 4000),
+            })
+    except Exception:
+        pass
+    return out
+
+
+def _fetch_photon_places(q, country):
+    """Type-ahead OpenStreetMap place autocomplete via Komoot Photon API (excluding non-place POIs)."""
+    out = []
+    try:
+        url = f"https://photon.komoot.io/api/?q={requests.utils.quote(q)}&limit=20&lang=en"
+        if country in COUNTRY_CENTERS:
+            c_lat, c_lon = COUNTRY_CENTERS[country]
+            url += f"&lat={c_lat}&lon={c_lon}"
+        resp = requests.get(url, headers={"User-Agent": "RavanAstroApp/1.0"}, timeout=2.2)
+        if resp.status_code != 200:
+            return out
+        for feat in resp.json().get("features") or []:
+            props = feat.get("properties") or {}
+            coords = (feat.get("geometry") or {}).get("coordinates") or []
+            if len(coords) < 2:
+                continue
+            item_cc = (props.get("countrycode") or "").lower()
+            if country and item_cc != country:
+                continue
+            osm_key = (props.get("osm_key") or "").lower()
+            osm_val = (props.get("osm_value") or "").lower()
+            if osm_key not in VALID_PLACE_OSM_KEYS or osm_val not in VALID_PLACE_OSM_VALUES:
+                continue
+            settlement = props.get("name") or props.get("city") or props.get("town") or props.get("village") or ""
+            d_name = _dedupe_place_hierarchy(
+                settlement,
+                county=props.get("county") or "",
+                district=props.get("district") or "",
+                state=props.get("state") or "",
+                country=props.get("country") or "",
+            )
+            if not d_name:
+                continue
+            prom_map = {"city": 3200, "town": 2200, "municipality": 1800, "village": 800, "suburb": 700, "hamlet": 400}
+            prom = prom_map.get(osm_val, 150 if osm_val == "administrative" else 500)
+            if osm_val == "administrative" and any(w in settlement.lower() for w in ("mandal", "tehsil", "taluk")):
+                prom = 80
+            out.append({
+                "display_name": d_name,
+                "lat": float(coords[1]),
+                "lon": float(coords[0]),
+                "type": osm_val,
+                "country_code": item_cc,
+                "_prominence": prom,
+            })
+    except Exception:
+        pass
+    return out
+
+
+def _fetch_nominatim_places(q, country):
+    """Fallback settlement geocoder via Nominatim (strictly filtered to populated places/boundaries)."""
+    out = []
+    try:
+        url = f"https://nominatim.openstreetmap.org/search?format=json&limit=10&addressdetails=1&featureType=settlement&q={requests.utils.quote(q)}"
+        if country and len(country) == 2 and country.isalpha():
+            url += f"&countrycodes={requests.utils.quote(country)}"
+        headers = {
+            "User-Agent": "RavanAstroApp/1.0 (info@ravanastro.com)",
+            "Accept-Language": "en",
+        }
+        resp = requests.get(url, headers=headers, timeout=2.5)
+        if resp.status_code != 200:
+            return out
+        for item in resp.json():
+            item_cls = (item.get("class") or "").lower()
+            item_type = (item.get("type") or "").lower()
+            if item_cls not in VALID_PLACE_OSM_KEYS and item_type not in VALID_PLACE_OSM_VALUES:
+                continue
+            item_cc = ((item.get("address") or {}).get("country_code") or "").lower()
+            if country and item_cc != country:
+                continue
+            d_name = _format_nominatim_place(item)
+            if d_name:
+                out.append({
+                    "display_name": d_name,
+                    "lat": float(item.get("lat", 0)),
+                    "lon": float(item.get("lon", 0)),
+                    "type": item_type or "city",
+                    "country_code": item_cc,
+                    "_prominence": 1500 if item_type in ("city", "town") else 500,
+                })
+    except Exception:
+        pass
+    return out
+
+
+def _place_match_score(display_name, q_tokens, q_norm, prominence):
+    """Rank matched places by prefix relevance first and settlement prominence second; return 0 on mismatch."""
+    disp_norm = _fold_ascii(display_name).lower()
+    if not q_tokens:
+        return 0
+    primary = q_tokens[0]
+    if primary not in disp_norm:
+        return 0
+
+    settlement_norm = disp_norm.split(",")[0].strip()
+    sett_words = re.findall(r"[^\s,/-]+", settlement_norm)
+
+    if settlement_norm == q_norm:
+        tier = 100000 if (prominence >= 2000 or len(q_norm) >= 5) else 51000
+    elif settlement_norm.startswith(q_norm):
+        tier = 50000
+    elif any(w.startswith(primary) for w in sett_words):
+        tier = 25000
+    elif primary in settlement_norm:
+        tier = 10000
+    else:
+        tier = 2000
+
+    token_bonus = 3000 if len(q_tokens) > 1 and all(t in disp_norm for t in q_tokens) else 0
+    return tier + token_bonus + prominence
 
 
 @app.route("/api/search_place")
@@ -1070,60 +1290,74 @@ def api_search_place():
         country = ""
     if not q or len(q) < 2:
         return jsonify([])
-    
-    cache_key = (q.lower(), country)
+
+    q_norm = _fold_ascii(q).lower()
+    q_tokens = re.findall(r"[^\s,]+", q_norm)
+    cache_key = (q_norm, country)
     if cache_key in SEARCH_CACHE:
         return jsonify(SEARCH_CACHE[cache_key])
-    
-    q_lower = q.lower()
-    results = []
-    seen = set()
 
-    # Match in local offline dataset first (strictly restricted to selected country when set)
+    candidates = []
+
+    # 1. Instant local offline dataset
     for city in LOCAL_CITIES:
         if country and city.get("country_code", "").lower() != country:
             continue
-        name = city["display_name"]
-        if q_lower in name.lower():
-            results.append({
+        score = _place_match_score(city["display_name"], q_tokens, q_norm, 3500)
+        if score > 0:
+            candidates.append({
                 "display_name": city["display_name"],
                 "lat": city["lat"],
                 "lon": city["lon"],
                 "type": "city",
-                "country_code": city.get("country_code", "")
+                "country_code": city.get("country_code", ""),
+                "_score": score,
             })
-            seen.add(name.lower())
 
-    # Try external Nominatim with valid User-Agent if available
-    try:
-        url = f"https://nominatim.openstreetmap.org/search?format=json&limit=10&addressdetails=1&q={requests.utils.quote(q)}"
-        if country and len(country) == 2 and country.isalpha():
-            url += f"&countrycodes={requests.utils.quote(country)}"
-        headers = {
-            "User-Agent": "RavanAstroApp/1.0 (info@ravanastro.com)",
-            "Accept-Language": "en"
-        }
-        resp = requests.get(url, headers=headers, timeout=2.5)
-        if resp.status_code == 200:
-            for item in resp.json():
-                item_cc = (item.get("address") or {}).get("country_code", "").lower()
-                if country:
-                    if not item_cc or item_cc != country:
-                        continue
-                d_name = _format_nominatim_place(item)
-                if d_name and d_name.lower() not in seen:
-                    results.append({
-                        "display_name": d_name,
-                        "lat": float(item.get("lat", 0)),
-                        "lon": float(item.get("lon", 0)),
-                        "type": item.get("type", "city"),
-                        "country_code": item_cc
-                    })
-                    seen.add(d_name.lower())
-    except Exception:
-        pass
+    # 2. Run Open-Meteo (prefix GeoNames) and Photon (OSM autocomplete) in parallel
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_meteo = pool.submit(_fetch_open_meteo_places, q, country)
+        f_photon = pool.submit(_fetch_photon_places, q, country)
+        online_items = f_meteo.result() + f_photon.result()
 
-    final_res = results[:10]
+    # 3. Fallback to settlement-only Nominatim if primary autocomplete yielded too few matches
+    if len(candidates) + len(online_items) < 3:
+        online_items.extend(_fetch_nominatim_places(q, country))
+
+    for item in online_items:
+        prom = item.pop("_prominence", 500)
+        score = _place_match_score(item["display_name"], q_tokens, q_norm, prom)
+        if score > 0:
+            item["_score"] = score
+            candidates.append(item)
+
+    # Sort best match & highest prominence first; strip overlapping same-name duplicates within ~15km
+    candidates.sort(key=lambda x: (-x["_score"], len(x["display_name"]), x["display_name"]))
+    final_res = []
+    seen_exact = set()
+    seen_geo = []
+    for item in candidates:
+        d_low = item["display_name"].lower()
+        if d_low in seen_exact:
+            continue
+        parts = [p.strip().lower() for p in d_low.split(",")]
+        sett = re.sub(r"\s+(mandal|tehsil|taluk|district|urban|rural)$", "", parts[0]) if parts else ""
+        state = parts[-2] if len(parts) >= 2 else ""
+        too_close = any(
+            abs(item["lat"] - g_lat) < 0.15 and abs(item["lon"] - g_lon) < 0.15 and sett == g_sett and state == g_state
+            for g_sett, g_state, g_lat, g_lon in seen_geo
+        )
+        if too_close:
+            continue
+        seen_exact.add(d_low)
+        seen_geo.append((sett, state, item["lat"], item["lon"]))
+        item.pop("_score", None)
+        final_res.append(item)
+        if len(final_res) >= 10:
+            break
+
+    if len(SEARCH_CACHE) >= 500:
+        SEARCH_CACHE.clear()
     SEARCH_CACHE[cache_key] = final_res
     return jsonify(final_res)
 

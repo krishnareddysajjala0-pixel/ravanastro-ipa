@@ -2114,7 +2114,7 @@
 
       size: A4 landscape;
 
-      margin: 2mm !important;
+      margin: 2mm 2mm 8mm 2mm !important;
 
     }
 
@@ -6926,7 +6926,7 @@ body {
 
         size: A4 portrait;
 
-        margin: 6mm 8mm;
+        margin: 6mm 8mm 8mm 8mm;
 
       }
 
@@ -8110,6 +8110,7 @@ if (typeof doSharePDF === 'undefined') { function doSharePDF() { triggerUniversa
 })();
 </script>
 
+{% include "partials/pdf_footer.html" %}
 </body>
 
 </html>

@@ -1559,7 +1559,7 @@
 
         size: A4 portrait;
 
-        margin: 6mm 8mm;
+        margin: 6mm 8mm 8mm 8mm;
 
       }
 
@@ -3266,7 +3266,7 @@ html, body {
 @media print {
   @page {
     size: A4 portrait !important;
-    margin: 6mm 8mm !important;
+    margin: 6mm 8mm 8mm 8mm !important;
   }
 
   html, body {
@@ -3944,7 +3944,7 @@ body.mobile-pdf-rendering .center-box {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 4mm 5mm 4mm 5mm !important;
+    margin: 4mm 5mm 8mm 5mm !important;
   }
 
   /* Collapse non-print elements */
@@ -5119,6 +5119,7 @@ if (typeof doSharePDF === 'undefined') { function doSharePDF() { triggerUniversa
 
 </script>
 
+{% include "partials/pdf_footer.html" %}
 </body>
 
 </html>
