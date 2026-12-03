@@ -7,10 +7,12 @@ import threading
 import subprocess
 import requests
 import base64
+import gzip
 import json
 import re
 import time
 import unicodedata
+from array import array
 from concurrent.futures import ThreadPoolExecutor
 
 try:
@@ -1435,6 +1437,67 @@ def set_lang(lang):
     return resp
 
 
+_TZ_GRID_LOCK = threading.Lock()
+_TZ_GRID_CACHE = None
+
+
+def _get_offline_tz_grid():
+    """Lazy-load compact pure-Python global timezone grid from static/data/tz_grid.json.gz."""
+    global _TZ_GRID_CACHE
+    if _TZ_GRID_CACHE is not None:
+        return _TZ_GRID_CACHE
+    with _TZ_GRID_LOCK:
+        if _TZ_GRID_CACHE is not None:
+            return _TZ_GRID_CACHE
+        grid_path = os.path.join(os.path.dirname(__file__), "static", "data", "tz_grid.json.gz")
+        if os.path.exists(grid_path):
+            try:
+                with gzip.open(grid_path, "rt", encoding="utf-8") as gf:
+                    obj = json.load(gf)
+                cells = array("H")
+                for zid, cnt in obj["runs"]:
+                    cells.extend([zid] * cnt)
+                _TZ_GRID_CACHE = {
+                    "tz": obj["tz"],
+                    "cells": cells,
+                    "step": float(obj.get("step", 0.25)),
+                    "rows": int(obj.get("rows", 540)),
+                    "cols": int(obj.get("cols", 1440)),
+                    "lat0": float(obj.get("lat0", -60.0)),
+                    "lon0": float(obj.get("lon0", -180.0)),
+                }
+            except Exception as e:
+                print("[_get_offline_tz_grid error]:", e)
+        if _TZ_GRID_CACHE is None:
+            _TZ_GRID_CACHE = False
+    return _TZ_GRID_CACHE
+
+
+def _lookup_offline_tz(lat, lon):
+    """Pure-Python global timezone lookup (no numpy/C extensions required)."""
+    grid = _get_offline_tz_grid()
+    if grid:
+        step = grid["step"]
+        rows = grid["rows"]
+        cols = grid["cols"]
+        r = max(0, min(rows - 1, int((lat - grid["lat0"]) / step)))
+        c = max(0, min(cols - 1, int((lon - grid["lon0"]) / step) % cols))
+        cells = grid["cells"]
+        tz_names = grid["tz"]
+        z = tz_names[cells[r * cols + c]]
+        if z:
+            return z
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                rr = max(0, min(rows - 1, r + dr))
+                cc = (c + dc) % cols
+                z = tz_names[cells[rr * cols + cc]]
+                if z:
+                    return z
+    hrs = max(-12, min(14, round(lon / 15.0)))
+    return f"Etc/GMT{-hrs:+d}" if hrs != 0 else "UTC"
+
+
 def get_timezone_str(lat, lon):
     global GLOBAL_TF
     try:
@@ -1451,7 +1514,7 @@ def get_timezone_str(lat, lon):
                     import timezonefinderL
                     GLOBAL_TF = timezonefinderL.TimezoneFinder()
                 except Exception:
-                    pass
+                    GLOBAL_TF = False
         if GLOBAL_TF:
             if hasattr(GLOBAL_TF, 'timezone_at'):
                 tz = GLOBAL_TF.timezone_at(lat=lat, lng=lon) or GLOBAL_TF.timezone_at(lng=lon, lat=lat)
@@ -1461,6 +1524,9 @@ def get_timezone_str(lat, lon):
                 tz = None
             if tz:
                 return tz
+        tz = _lookup_offline_tz(lat, lon)
+        if tz:
+            return tz
     except Exception as e:
         print("[get_timezone_str error]:", e)
     return "Asia/Kolkata"

@@ -1,7 +1,7 @@
 {
-  "name": "RAVAN ASTRO",
-  "short_name": "RAVAN ASTRO",
-  "description": "Telugu Astrology Chart, Panchangam, and Calendar",
+  "name": "Astro Dwadasa",
+  "short_name": "Astro Dwadasa",
+  "description": "12-Planet Thraitha Siddhantha Vedic Astrology Chart, Nakshatra Pada, Dasacharam, Match Making, Panchangam, and Calendar",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f0c29",
